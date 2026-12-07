@@ -8,6 +8,7 @@ from course_methods import ROOT
 from report_layout import Report, WIDTH, fonts, source_listings
 
 TITLE = "Topic 45. Occupational health and well-being of uniformed personnel"
+REPOSITORY_URL = "https://github.com/tejassinghbhati/dmv-personnel-wellbeing"
 PDF = ROOT / "Topic_45_Personnel_Wellbeing.pdf"
 OUTPUT = ROOT / "outputs" / "wellbeing"
 
@@ -181,21 +182,6 @@ def contents(r, m):
            f"Night units averaged {m['night_minus_day']:.1f} points higher on the 0–100 stress "
            f"scale than day units (95% bootstrap interval {m['ci'][0]:.1f} to {m['ci'][1]:.1f}). "
            "The comparison uses one mean per unit.")
-    r.heading("Sources and project files")
-    r.para("Dr. Mukesh Mann’s Experiments for Data Analytics and Visualization, Section 13, "
-           "printed pages 43–52, gives the assignment requirements. Topic 45 appears on "
-           "printed page 52. The cover uses the official IIIT Sonepat emblem. The data were "
-           "generated for this assignment using roll number 12413036 as the random seed.")
-    r.table(["Repository path", "Contents"], [
-        ["wellbeing.py", "Survey simulation and shift analysis"],
-        ["data/wellbeing/", "Personnel survey and unit roster"],
-        ["outputs/wellbeing/", "Reconciled records, tables, figures and console output"],
-        ["data/README.md", "Variable definitions, units and missing values"],
-        ["src/course_methods.py and src/figures.py", "Analytical methods and plotting code"],
-        ["src/build_report.py", "Rebuilds this report from the saved outputs"],
-    ], [224, WIDTH-224])
-    url = "https://github.com/tejassinghbhati/dmv-personnel-wellbeing"
-    r.paragraph(url, "Sans", 9.2, 13, 10, href=url)
 
 
 def console_output(r):
@@ -206,9 +192,8 @@ def console_output(r):
         lines.extend(textwrap.wrap(line, width=91, subsequent_indent="  ",
                                    break_on_hyphens=False) or [""])
     r.code(lines, size=8.4, leading=12)
-    r.heading("Reproducing this run")
-    r.code(["python -m pip install -r requirements.txt", "python wellbeing.py",
-            "python src/build_report.py"], size=9, leading=14)
+    r.heading("Running the analysis")
+    r.code(["python -m pip install -r requirements.txt", "python wellbeing.py"], size=9, leading=14)
 
 
 def main():
@@ -221,7 +206,8 @@ def main():
     source_listings(report, [ROOT / "wellbeing.py", ROOT / "src/course_methods.py",
                              ROOT / "src/figures.py"])
     contents(report, metrics)
-    report.write(PDF, TITLE, "Data Mining and Visualization | Section 13 | Topic 45 | IIIT Sonepat")
+    report.write(PDF, TITLE, "Data Mining and Visualization | Section 13 | Topic 45 | IIIT Sonepat",
+                 repository_url=REPOSITORY_URL)
     print(PDF)
 
 
